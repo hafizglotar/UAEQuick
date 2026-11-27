@@ -5,11 +5,14 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { StickyCTAs } from '@/components/layout/StickyCTAs';
 import { JsonLd } from '@/components/JsonLd';
-import { GoogleAnalytics } from '@/components/analytics/GoogleAnalytics';
+import { GoogleAnalytics } from '@next/third-parties/google';
 import { AnalyticsEvents } from '@/components/analytics/AnalyticsEvents';
 import { Analytics } from '@vercel/analytics/next';
 import { organizationSchema, websiteSchema, localBusinessSchema } from '@/lib/seo/schema';
 import { SITE_URL, company } from '@/lib/data/site';
+
+/** GA4 Measurement ID. NEXT_PUBLIC_GA_ID overrides the default. */
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID || 'G-B040YDPK9K';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -63,7 +66,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <Footer />
         <StickyCTAs />
-        <GoogleAnalytics />
+        {/* The only Google tag on the site: GA4, loaded directly (no GTM). */}
+        <GoogleAnalytics gaId={GA_ID} />
         <AnalyticsEvents />
         {/* Vercel Web Analytics (enable it for the project in the Vercel dashboard) */}
         <Analytics />
