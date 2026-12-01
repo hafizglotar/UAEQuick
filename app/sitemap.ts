@@ -3,6 +3,7 @@ import { SITE_URL } from '@/lib/data/site';
 import { services } from '@/lib/data/services';
 import { areas } from '@/lib/data/areas';
 import { posts } from '@/lib/data/blog';
+import { pageSlugs } from '@/lib/blog/pagination';
 import { CONTENT_UPDATED as U } from '@/lib/data/updated';
 import { subServices } from '@/lib/data/subServices';
 import { sameDayPages } from '@/lib/data/sameDayPages';
@@ -49,6 +50,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }))
   );
 
+  const blogIndexPages: MetadataRoute.Sitemap = pageSlugs.map((slug) => ({
+    url: `${SITE_URL}/blog/${slug}`,
+    lastModified: d(newestPost),
+    changeFrequency: 'weekly',
+    priority: 0.4,
+  }));
+
   const blogPages: MetadataRoute.Sitemap = posts.map((p) => ({
     url: `${SITE_URL}/blog/${p.slug}`,
     lastModified: new Date(p.dateModified),
@@ -77,6 +85,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...areaPages,
     ...serviceAreaPages,
     ...blogPages,
+    ...blogIndexPages,
     ...subServicePages,
     ...sameDayServicePages,
   ];

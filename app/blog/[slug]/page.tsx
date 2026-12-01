@@ -12,6 +12,8 @@ import { Icon } from '@/components/icons/Icon';
 import { articleSchema, faqSchema } from '@/lib/seo/schema';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { getPostBySlug, postSlugs, posts } from '@/lib/data/blog';
+import { pageFromSlug, pageHref, pageSlugs } from '@/lib/blog/pagination';
+import { BlogIndex } from '@/components/blog/BlogIndex';
 import { services } from '@/lib/data/services';
 import { subServicesFor } from '@/lib/data/subServices';
 
@@ -21,7 +23,8 @@ const formatDate = (iso: string) =>
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return postSlugs.map((slug) => ({ slug }));
+  // Posts plus the paginated index pages (/blog/page-2 ...), which share this route.
+  return [...postSlugs, ...pageSlugs].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -30,6 +33,15 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  const page = pageFromSlug(slug);
+  if (page) {
+    return buildMetadata({
+      title: `Dubai Home Maintenance Blog | Costs, Tips & Guides (Page ${page}) | UAE Quick`,
+      description:
+        'Practical guides for Dubai homes - AC repair costs, handyman prices, plumbing problems, deep cleaning checklists and seasonal maintenance advice from our team.',
+      path: pageHref(page),
+    });
+  }
   const post = getPostBySlug(slug);
   if (!post) return {};
   return buildMetadata({
@@ -45,6 +57,8 @@ export async function generateMetadata({
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  const page = pageFromSlug(slug);
+  if (page) return <BlogIndex page={page} />;
   const post = getPostBySlug(slug);
   if (!post) notFound();
 
