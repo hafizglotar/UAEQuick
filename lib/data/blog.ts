@@ -1,6 +1,8 @@
 import type { BlogPost } from './types';
+import { homeGuides } from './guides/home-guides';
+import { movingGuides } from './guides/moving-guides';
 
-export const posts: BlogPost[] = [
+const basePosts: BlogPost[] = [
   {
     slug: 'ac-repair-cost-dubai',
     title: 'AC Repair Cost in Dubai (2026): Real Prices by Job',
@@ -995,6 +997,9 @@ export const posts: BlogPost[] = [
     relatedServices: ['ac-repair', 'handyman-plumber', 'cleaning', 'electrician'],
   },
 ];
+
+/** Every post. Order does not matter; listings sort by date. */
+export const posts: BlogPost[] = [...basePosts, ...homeGuides, ...movingGuides];
 
 export const getPostBySlug = (slug: string): BlogPost | undefined =>
   posts.find((p) => p.slug === slug);

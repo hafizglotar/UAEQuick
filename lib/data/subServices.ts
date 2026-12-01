@@ -1,4 +1,7 @@
 import type { BlogBlock, FAQ } from './types';
+import { acElectricalOutdoor } from './sub-services/ac-electrical-outdoor';
+import { plumbingCleaning } from './sub-services/plumbing-cleaning';
+import { moversPainting } from './sub-services/movers-painting';
 
 /**
  * Sub-service pages at /services/{parent}/{slug} - one specific job each.
@@ -30,7 +33,7 @@ export interface SubService {
   areas: string[];
 }
 
-export const subServices: SubService[] = [
+const core: SubService[] = [
   // ───────────────────────── AC repair ─────────────────────────
   {
     parent: 'ac-repair',
@@ -478,6 +481,9 @@ export const subServices: SubService[] = [
     areas: ['downtown-dubai', 'jumeirah', 'jvc'],
   },
 ];
+
+/** Every sub-service page, in sitemap order. */
+export const subServices: SubService[] = [...core, ...acElectricalOutdoor, ...plumbingCleaning, ...moversPainting];
 
 export const getSubService = (parent: string, slug: string): SubService | undefined =>
   subServices.find((s) => s.parent === parent && s.slug === slug);

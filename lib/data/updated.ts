@@ -23,6 +23,8 @@ export const CONTENT_UPDATED = {
   sameDay: '2026-11-22',
   /** /same-day/[service] */
   sameDayServices: '2026-11-22',
+  /** /guarantee and /pricing */
+  trust: '2026-12-01',
   /** /services/[service]/[sub-service] */
   subServices: '2026-11-21',
 } as const;

@@ -61,6 +61,16 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/pricing" className="hover:text-accent">
+                  Price List
+                </Link>
+              </li>
+              <li>
+                <Link href="/guarantee" className="hover:text-accent">
+                  Our Guarantee
+                </Link>
+              </li>
+              <li>
                 <Link href="/same-day" className="hover:text-accent">
                   How Booking Works
                 </Link>

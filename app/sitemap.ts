@@ -21,6 +21,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/contact`, lastModified: d(U.contact), changeFrequency: 'yearly', priority: 0.6 },
     { url: `${SITE_URL}/about`, lastModified: d(U.about), changeFrequency: 'yearly', priority: 0.5 },
     { url: `${SITE_URL}/same-day`, lastModified: d(U.sameDay), changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${SITE_URL}/pricing`, lastModified: d(U.trust), changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${SITE_URL}/guarantee`, lastModified: d(U.trust), changeFrequency: 'yearly', priority: 0.6 },
   ];
 
   const servicePages: MetadataRoute.Sitemap = services.map((s) => ({
