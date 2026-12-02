@@ -74,7 +74,8 @@ for (const p of posts) {
   for (const l of links(all)) if (!routes.has(l)) err(w, `broken link ${l}`);
   if (/\[ASK OWNER/.test(all)) err(w, 'contains [ASK OWNER]');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(p.datePublished)) err(w, 'bad datePublished');
-  if (!p.image.startsWith('/services/')) err(w, `image ${p.image} is not a local /services/ file`);
+  if (!/^\/(services|blog)\//.test(p.image)) err(w, `image ${p.image} is not a local file`);
+  if (p.image.startsWith('/blog/') && !require('node:fs').existsSync(`public${p.image}`)) err(w, `image file public${p.image} missing`);
   if (isNew && words(all) < 700) err(w, `only ${words(all)} words (new posts need 700+)`);
 }
 console.log(`checked ${subServices.length} sub-service pages and ${posts.length} posts`);
