@@ -77,11 +77,10 @@ export const company = {
 
 /** Primary navigation - kept small and intent-led for SXO. */
 export const mainNav = [
-  { label: 'Services', href: '/services' },
-  { label: 'AC Repair', href: '/services/ac-repair' },
-  { label: 'Handyman', href: '/services/handyman-plumber' },
-  { label: 'Cleaning', href: '/services/cleaning' },
+  // "Services" opens a dropdown listing every service (see Header.tsx).
+  { label: 'Services', href: '/services', menu: 'services' },
   { label: 'Areas', href: '/areas' },
+  { label: 'Pricing', href: '/pricing' },
   { label: 'Blog', href: '/blog' },
   { label: 'Contact', href: '/contact' },
 ] as const;
