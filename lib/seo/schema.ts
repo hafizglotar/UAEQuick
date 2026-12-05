@@ -91,6 +91,9 @@ export function organizationSchema(): Json {
     email: company.email,
     telephone: company.phoneE164,
     foundingDate: String(company.foundingYear),
+    ...(company.tradeLicence
+      ? { identifier: { '@type': 'PropertyValue', propertyID: 'Dubai DED Trade Licence', value: company.tradeLicence } }
+      : {}),
     knowsAbout: KNOWS_ABOUT,
     areaServed: DUBAI,
     contactPoint: contactPoint(),
@@ -159,6 +162,9 @@ export function localBusinessSchema(): Json {
       latitude: company.geo.latitude,
       longitude: company.geo.longitude,
     },
+    ...(company.tradeLicence
+      ? { identifier: { '@type': 'PropertyValue', propertyID: 'Dubai DED Trade Licence', value: company.tradeLicence } }
+      : {}),
     ...(company.social.googleBusinessProfile ? { hasMap: company.social.googleBusinessProfile } : {}),
     areaServed: [DUBAI, ...areasServed()],
     openingHours: openingHours(),

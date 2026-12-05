@@ -56,9 +56,9 @@ export const company = {
     },
   ],
   foundingYear: 2018,
-  // Dubai DED trade licence number. Set NEXT_PUBLIC_TRADE_LICENCE in the hosting
-  // env; the footer shows "Trade Licence No. ..." only when it is set.
-  tradeLicence: process.env.NEXT_PUBLIC_TRADE_LICENCE || '',
+  // Dubai DED trade licence number (owner-supplied 2026-12-06). Shown in the footer
+  // and in the LocalBusiness schema; NEXT_PUBLIC_TRADE_LICENCE overrides it.
+  tradeLicence: process.env.NEXT_PUBLIC_TRADE_LICENCE || '1507516',
   priceRange: 'AED 35 - AED 1200',
   rating: { value: 4.8, count: 412 },
   social: {
