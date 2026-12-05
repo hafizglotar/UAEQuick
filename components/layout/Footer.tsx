@@ -27,9 +27,6 @@ export function Footer() {
                 <span>{ratingText}</span>
               )}
             </p>
-            {company.tradeLicence && (
-              <p className="mt-2 text-sm">Trade Licence No. {company.tradeLicence}</p>
-            )}
           </div>
 
           <div>
@@ -95,6 +92,12 @@ export function Footer() {
                 <Icon name="MapPin" size={16} className="mt-0.5 shrink-0" />
                 <span>{company.address.street}, {company.address.locality}, Dubai</span>
               </li>
+              {company.tradeLicence && (
+                <li className="flex items-start gap-2">
+                  <Icon name="FileText" size={16} className="mt-0.5 shrink-0" />
+                  <span>Trade Licence No. {company.tradeLicence}</span>
+                </li>
+              )}
               <li className="flex items-center gap-2">
                 <Icon name="Phone" size={16} className="shrink-0" />
                 <a href={`tel:${PHONE_E164}`} className="hover:text-accent">{PHONE_DISPLAY}</a>

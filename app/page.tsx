@@ -20,6 +20,9 @@ import { posts } from '@/lib/data/blog';
 import { areas } from '@/lib/data/areas';
 import type { FAQ } from '@/lib/data/types';
 
+const formatDate = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
 export const metadata: Metadata = buildMetadata({
   title: 'UAE Quick | Same-Day Home Maintenance Services in Dubai',
   description: company.description,
@@ -168,6 +171,9 @@ export default function HomePage() {
               >
                 <span className="text-xs font-semibold uppercase tracking-wide text-accent">{p.category}</span>
                 <h3 className="mt-2 text-lg font-bold text-brand">{p.title}</h3>
+                <time dateTime={p.datePublished} className="mt-1 block text-xs text-slate-500">
+                  {formatDate(p.datePublished)}
+                </time>
                 <p className="mt-2 flex-1 text-sm text-slate-600">{p.excerpt}</p>
                 <span className="mt-4 text-sm font-semibold text-accent">Read guide →</span>
               </Link>
