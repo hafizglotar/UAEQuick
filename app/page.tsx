@@ -16,7 +16,7 @@ import { CONTENT_UPDATED } from '@/lib/data/updated';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { Icon } from '@/components/icons/Icon';
 import { company, PHONE_E164, PHONE_DISPLAY } from '@/lib/data/site';
-import { posts } from '@/lib/data/blog';
+import { sortedPosts } from '@/lib/blog/pagination';
 import { areas } from '@/lib/data/areas';
 import type { FAQ } from '@/lib/data/types';
 
@@ -163,7 +163,7 @@ export default function HomePage() {
         <Container>
           <SectionHead eyebrow="Guides" title="Helpful Dubai Home Guides" />
           <div className="grid gap-5 md:grid-cols-3">
-            {posts.slice(0, 3).map((p) => (
+            {sortedPosts.slice(0, 3).map((p) => (
               <Link
                 key={p.slug}
                 href={`/blog/${p.slug}`}
