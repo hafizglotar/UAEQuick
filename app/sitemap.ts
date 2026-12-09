@@ -66,7 +66,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const subServicePages: MetadataRoute.Sitemap = subServices.map((s) => ({
     url: `${SITE_URL}/services/${s.parent}/${s.slug}`,
-    lastModified: d(U.subServices),
+    lastModified: d(s.published ?? U.subServices),
     changeFrequency: 'monthly',
     priority: 0.8,
   }));

@@ -76,7 +76,7 @@ export function SubServicePage({ service, sub }: { service: Service; sub: SubSer
             </p>
             <p className="mt-2 text-xs text-white/70">
               Last updated{' '}
-              <time dateTime={CONTENT_UPDATED.subServices}>{formatUpdated(CONTENT_UPDATED.subServices)}</time>
+              <time dateTime={sub.published ?? CONTENT_UPDATED.subServices}>{formatUpdated(sub.published ?? CONTENT_UPDATED.subServices)}</time>
             </p>
           </div>
           <div>
@@ -195,7 +195,7 @@ export function SubServicePage({ service, sub }: { service: Service; sub: SubSer
       <JsonLd
         data={[
           subServiceSchema(service, sub, rows),
-          webPageSchema({ path, name: sub.h1, description: sub.metaDescription, dateModified: CONTENT_UPDATED.subServices }),
+          webPageSchema({ path, name: sub.h1, description: sub.metaDescription, dateModified: sub.published ?? CONTENT_UPDATED.subServices }),
           faqSchema(sub.faqs),
         ]}
       />

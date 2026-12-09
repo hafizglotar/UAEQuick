@@ -1,6 +1,12 @@
 import type { BlogPost } from './types';
 import { homeGuides } from './guides/home-guides';
 import { movingGuides } from './guides/moving-guides';
+import { b2g_ac } from './guides/b2-ac';
+import { b2g_handyman } from './guides/b2-handyman';
+import { b2g_electrical_cleaning } from './guides/b2-electrical-cleaning';
+import { b2g_movers_painting } from './guides/b2-movers-painting';
+import { b2g_interior } from './guides/b2-interior';
+import { b2g_outdoor_seasonal } from './guides/b2-outdoor-seasonal';
 
 const basePosts: BlogPost[] = [
   {
@@ -999,7 +1005,10 @@ const basePosts: BlogPost[] = [
 ];
 
 /** Every post. Order does not matter; listings sort by date. */
-export const posts: BlogPost[] = [...basePosts, ...homeGuides, ...movingGuides];
+export const posts: BlogPost[] = [
+  ...basePosts, ...homeGuides, ...movingGuides,
+  ...b2g_ac, ...b2g_handyman, ...b2g_electrical_cleaning, ...b2g_movers_painting, ...b2g_interior, ...b2g_outdoor_seasonal,
+];
 
 export const getPostBySlug = (slug: string): BlogPost | undefined =>
   posts.find((p) => p.slug === slug);

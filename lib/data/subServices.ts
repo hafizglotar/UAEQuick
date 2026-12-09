@@ -2,6 +2,12 @@ import type { BlogBlock, FAQ } from './types';
 import { acElectricalOutdoor } from './sub-services/ac-electrical-outdoor';
 import { plumbingCleaning } from './sub-services/plumbing-cleaning';
 import { moversPainting } from './sub-services/movers-painting';
+import { b2_ac } from './sub-services/b2-ac';
+import { b2_handyman } from './sub-services/b2-handyman';
+import { b2_electrical_cleaning } from './sub-services/b2-electrical-cleaning';
+import { b2_movers_painting } from './sub-services/b2-movers-painting';
+import { b2_interior } from './sub-services/b2-interior';
+import { b2_outdoor } from './sub-services/b2-outdoor';
 
 /**
  * Sub-service pages at /services/{parent}/{slug} - one specific job each.
@@ -31,6 +37,8 @@ export interface SubService {
   faqs: FAQ[];
   /** Area slugs to link to as /services/{parent}/{area} */
   areas: string[];
+  /** ISO date the page was published; falls back to CONTENT_UPDATED.subServices */
+  published?: string;
 }
 
 const core: SubService[] = [
@@ -483,7 +491,13 @@ const core: SubService[] = [
 ];
 
 /** Every sub-service page, in sitemap order. */
-export const subServices: SubService[] = [...core, ...acElectricalOutdoor, ...plumbingCleaning, ...moversPainting];
+export const subServices: SubService[] = [
+  ...core, ...acElectricalOutdoor, ...plumbingCleaning, ...moversPainting,
+  ...[...b2_ac, ...b2_handyman, ...b2_electrical_cleaning, ...b2_movers_painting, ...b2_interior, ...b2_outdoor].map((s) => ({
+    ...s,
+    published: s.published ?? '2026-12-10',
+  })),
+];
 
 export const getSubService = (parent: string, slug: string): SubService | undefined =>
   subServices.find((s) => s.parent === parent && s.slug === slug);
